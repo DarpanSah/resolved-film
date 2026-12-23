@@ -6,6 +6,6 @@ Live page: https://darpansah.github.io/resolved-film/
 
 `timings.json` drives every cut, sound and subtitle.
 
-Concept and direction: Darpan Sah. Frames and page: OpenAI Codex. Story notes, prompt drafts, sound edit, timings, the 9:16 cut and final page edits: with Claude Code. Voices and sound effects: ElevenLabs. Moving shot: Google Flow.
+Concept and direction: Darpan Sah. Frames and page: OpenAI Codex. Story notes, prompt drafts, sound edit, timings, the 9:16 cut, and the page's airline look and final edits: with Claude Code. Voices and sound effects: ElevenLabs. Moving shot: Google Flow.
 
 RedEye Air is an invented name.

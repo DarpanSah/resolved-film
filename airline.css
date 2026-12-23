@@ -60,9 +60,110 @@ footer{padding-bottom:70px!important}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.route animateMotion{display:none}.still{transition:none}}
 /* Header runs the full width; stars stay in the margins; the pass fields sit on one row */
-header{box-shadow:0 0 0 100vmax #0a1022;clip-path:inset(0 -100vmax);background:#0a1022}
+html{overflow-x:hidden}
+header{background:none}
+header::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:#0a1022}
 body::before{background:
  radial-gradient(1.4px 1.4px at 2% 18%,#fff,#0000),radial-gradient(1px 1px at 3.5% 37%,#cfd8ff,#0000),radial-gradient(1.2px 1.2px at 1.2% 63%,#fff9,#0000),radial-gradient(1px 1px at 3% 84%,#fff,#0000),
  radial-gradient(1.5px 1.5px at 97% 14%,#ffe3c4,#0000),radial-gradient(1px 1px at 98.6% 33%,#fff,#0000),radial-gradient(1.2px 1.2px at 96.6% 57%,#fffa,#0000),radial-gradient(1px 1px at 98% 79%,#fff8,#0000),
  radial-gradient(90% 60% at 80% -10%,#1d2a52 0,#0000 70%),linear-gradient(#0a1022,#070a14 55%,#0b0a10)}
 @media(min-width:1000px){.fields{flex-wrap:nowrap;justify-content:space-between;gap:16px}.fields dd{font-size:14px;white-space:nowrap}}
+/* The flight: a plane crosses the header as you scroll, and the sky moves from night to first light */
+.flight{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:repeating-linear-gradient(90deg,#ffffff3d 0 3px,#0000 3px 9px)}
+.flight::before{content:'';position:absolute;inset:0;background:var(--red);transform-origin:0 50%;transform:scaleX(var(--fly,0))}
+.flight span{position:absolute;top:-10px;left:calc(var(--fly,0)*(100% - 20px));display:flex;align-items:center;gap:8px;color:var(--red);white-space:nowrap}
+.flight svg{width:20px;height:20px;flex:none}
+.flight b{font:11px var(--mono);letter-spacing:.08em;color:var(--amber);background:#0a1022;border:1px solid #ffffff1f;border-radius:20px;padding:1px 9px;position:absolute;left:26px;top:-1px}
+.flight.late b{left:auto;right:26px}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:calc(var(--fly,0)*.9);background:radial-gradient(120% 55% at 50% 112%,#e8895a66 0,#a34d5c40 38%,#0000 75%)}
+.rise{transform:translateY(28px);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.rise.in{transform:none}
+
+/* The three answers, all in view */
+.notes{min-height:0}
+.notes p{padding-top:0}
+.brief{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.brief h3{font:11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin:0 0 8px}
+.brief p{font-size:14px}
+.brief blockquote{font-size:28px;line-height:1.15;padding:0}
+.go{display:inline-flex;align-items:center;gap:9px;margin-top:20px;background:var(--red);color:#1a0b0a;font-weight:600;border-radius:40px;padding:11px 20px}
+.go:hover{color:#1a0b0a;background:#ff9a93}
+.go svg{fill:currentColor}
+
+/* Connecting flight */
+.legs{gap:14px}
+.legs .stop{font-size:.62em;position:relative;color:#b8433b}
+.legs .stop small{position:absolute;top:105%;left:50%;transform:translateX(-50%);font:11px var(--mono);letter-spacing:.04em;color:#5d6373;white-space:nowrap}
+.legs{margin-bottom:26px}
+
+/* Cabin windows under the film */
+.windows{display:flex;gap:14px;justify-content:space-between;overflow-x:auto;padding:18px 4px 6px;scrollbar-width:none;position:relative}
+.windows::-webkit-scrollbar{display:none}
+.window{flex:0 0 auto;width:clamp(74px,8.6vw,104px);text-align:center}
+.window .view{display:block;position:relative;aspect-ratio:3/4;border-radius:42%/34%;overflow:hidden;background:#05070d;border:5px solid #d9d4ca;box-shadow:0 0 0 1px #8f8a80,inset 0 0 0 1px #0008;transition:transform .25s,border-color .25s}
+.window .pic{position:absolute;top:0;bottom:0;left:50%;aspect-ratio:16/9;height:100%;transform:translateX(-50%);container-type:inline-size;overflow:hidden}
+.window:nth-child(-n+4) .pic{transform:translateX(-62%)}
+.window .eye{position:absolute;inset:0;margin:auto;width:60%;height:40%;color:var(--red)}
+.window>i{display:block;margin-top:8px;font:12px var(--mono);color:var(--soft)}
+.window:hover .view{transform:translateY(-3px)}
+.window[aria-current] .view{border-color:var(--red)}
+.window[aria-current]>i{color:var(--red)}
+
+/* Storyboard: swipe, arrows or arrow keys */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.swipe{display:flex;align-items:center;gap:10px;font:13px var(--mono);color:var(--soft)}
+.swipe button{width:44px;height:44px;border:1px solid #ffffff3d;border-radius:50%;font:20px/1 'Segoe UI',sans-serif;color:#fff}
+.swipe button:hover{border-color:var(--red);color:var(--red)}
+.swipe button:disabled{opacity:.3;cursor:default;color:#fff;border-color:#ffffff3d}
+#frames{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:24px calc(50% - 50vw) 0;padding:6px calc(50vw - 50%) 24px;scroll-padding-inline:calc(50vw - 50%);scrollbar-width:none}
+#frames::-webkit-scrollbar{display:none}
+article{flex:0 0 min(540px,84vw);scroll-snap-align:start;display:block;padding:0;border:1px solid #ffffff17;border-radius:18px;background:#0f1628cc;overflow:hidden}
+article .still{display:block;border-radius:0;box-shadow:none}
+article .still:hover{transform:none;box-shadow:none}
+article>div{padding:20px 24px 24px;position:relative;border-top:2px dashed #ffffff26}
+article h3{margin:14px 0 6px}
+@media(max-width:850px){
+ .brief{grid-template-columns:1fr;gap:18px}
+ .windows{justify-content:flex-start;padding-inline:5%}
+ .legs{gap:9px;font-size:32px}
+ .legs .stop{font-size:21px}
+ .legs i svg{width:18px;height:18px;top:-10px;margin-left:-9px}
+ article>div{padding:16px 18px 20px}
+}
+@media(prefers-reduced-motion:reduce){.window .view{transition:none}}
+.flight b{top:-1px;line-height:18px;padding:0 9px;box-sizing:border-box;height:20px}
+@media(min-width:851px){.window{flex:1 1 0;width:auto;min-width:0;max-width:104px}}
+
+/* The storyboard is the aircraft: nose, eight cabin windows, wing, tail. Clouds drift slower behind it */
+:root{--edge:max(5vw,calc(50vw - 580px));--w:min(520px,78vw);--gap:30px;--nose:min(250px,34vw);--tail:min(380px,60vw);--hull:calc(var(--w)*.5625 + 118px)}
+.sky{position:relative;margin:10px calc(50% - 50vw) 0;overflow:hidden}
+.clouds{position:absolute;inset:0;opacity:.5;background:
+ radial-gradient(260px 34px at 180px 70px,#8fa6e044,#0000 70%),radial-gradient(180px 26px at 330px 92px,#8fa6e03d,#0000 70%),
+ radial-gradient(320px 40px at 900px 40px,#8fa6e03a,#0000 70%),radial-gradient(240px 30px at 640px 470px,#e8a59a33,#0000 70%),radial-gradient(300px 36px at 1180px 520px,#8fa6e033,#0000 70%);
+ background-size:1400px 100%;background-position-x:calc(var(--sx,0px)*-.35)}
+#frames{position:relative;margin:0;gap:var(--gap);padding:112px 0 30px;scroll-padding-inline:var(--edge)}
+#frames:focus-visible{outline-offset:-4px}
+article:first-of-type{margin-left:calc(var(--edge) + var(--nose));scroll-margin-left:var(--nose)}
+article:last-of-type{margin-right:calc(var(--tail) + var(--edge))}
+article{flex:0 0 var(--w);position:relative;z-index:1;border:0;border-radius:0;background:none;overflow:visible;padding-top:30px}
+article .still{width:100%;border-radius:54px;box-shadow:0 0 0 8px #d5cdbe,0 0 0 10px #a49c8d,inset 0 0 0 2px #0006}
+article .still:hover{box-shadow:0 0 0 8px var(--red),0 0 0 10px #a49c8d}
+article>div{border:0;margin-top:88px;padding:96px 12px 0}
+article>div::before{content:'RedEye Air';position:absolute;top:-62px;left:64px;font:600 25px/40px 'Segoe UI',Arial,sans-serif;letter-spacing:-.035em;color:#b8433b}
+article>div::after{content:'';position:absolute;top:-56px;left:6px;width:48px;height:28px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 28'%3E%3Cpath d='M2 14Q24-9 46 14 24 37 2 14Z' fill='none' stroke='%23b8433b' stroke-width='3'/%3E%3Ccircle cx='24' cy='14' r='6.500' fill='%23b8433b'/%3E%3C/svg%3E")}
+.hull{position:absolute;top:112px;left:var(--edge);height:var(--hull);width:calc(var(--nose) + 8*var(--w) + 7*var(--gap) + var(--tail));pointer-events:none}
+.hull svg,.belly{position:absolute;display:block}
+.nose{left:0;top:0;height:100%;width:calc(var(--nose) - 18px)}
+.belly{left:calc(var(--nose) - 19px);right:calc(var(--tail) - 19px);top:0;height:100%;background:linear-gradient(#0000 calc(100% - 22px),#b8433b 0 calc(100% - 17px),#0000 0),linear-gradient(#fbf6ec,#ece4d5 60%,#b9b1a2)}
+.tail{right:0;top:0;height:100%;width:calc(var(--tail) - 18px)}
+.fin{right:18px;bottom:calc(100% - 3px);width:calc(var(--tail)*.62);height:auto}
+.wing{left:calc(var(--nose) + 3.1*(var(--w) + var(--gap)));top:calc(100% - 26px);width:calc(var(--w)*.8);height:auto;z-index:0}
+@media(max-width:850px){
+ :root{--hull:calc(var(--w)*.5625 + 96px)}
+ #frames{padding-top:86px}.hull{top:86px}
+ article .still{border-radius:36px}
+ article>div{margin-top:66px;padding:74px 6px 0}
+ article>div::before{top:-52px;font-size:20px;left:54px}article>div::after{top:-44px;width:40px;height:24px}
+}
+#count{white-space:nowrap}
+@media(max-width:850px){article>div::before{top:-56px;font-size:18px}article>div::after{top:-48px;width:36px}.head{gap:8px}.head h2{font-size:33px}}
