@@ -3,7 +3,7 @@
 (()=>{
  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
  const root=document.documentElement, plane=document.querySelector('.flight'), phase=document.querySelector('.flight b');
- const names=[[.02,'Boarding'],[.2,'Take-off'],[.72,'Cruising'],[.965,'Descent'],[2,'Landed. 11:40 a.m.']];
+ const names=[[.02,'Boarding'],[.2,'Take-off'],[.72,'Cruising'],[.965,'Descent'],[2,'Landed. Well rested.']];
  let waiting=false;
  function fly(){
   waiting=false;
