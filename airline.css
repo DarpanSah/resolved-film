@@ -1,0 +1,68 @@
+/* The airline layer: night sky, boarding pass, cabin windows, departures board */
+:root{--paper:#f4ede1;--ink:#1b2130;--amber:#ffc56b;--line:#ffffff1c;--mono:Consolas,'SF Mono',Menlo,monospace}
+html{scroll-behavior:smooth;background:#070a14}
+body{background:none}
+body::before{content:'';position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(1.4px 1.4px at 12% 18%,#fff,#0000),radial-gradient(1px 1px at 27% 8%,#cfd8ff,#0000),radial-gradient(1.2px 1.2px at 41% 24%,#fff9,#0000),
+ radial-gradient(1px 1px at 58% 11%,#fff,#0000),radial-gradient(1.5px 1.5px at 73% 20%,#ffe3c4,#0000),radial-gradient(1px 1px at 88% 9%,#fff,#0000),
+ radial-gradient(1px 1px at 95% 31%,#fffa,#0000),radial-gradient(1px 1px at 6% 42%,#fff8,#0000),
+ radial-gradient(90% 60% at 80% -10%,#1d2a52 0,#0000 70%),linear-gradient(#0a1022,#070a14 55%,#0b0a10)}
+header{position:sticky;top:0;z-index:5;padding:16px 0;background:linear-gradient(#0a1022f2 70%,#0a102200);border:0}
+nav a{padding:6px 0;border-bottom:1px solid #0000;transition:border-color .2s}
+nav a:hover{border-color:currentColor}
+section,footer{scroll-margin-top:64px}
+.intro{position:relative;padding:54px 0 40px}
+h1{text-shadow:0 0 60px #ff837b33}
+.route{display:block;width:min(100%,430px);height:62px;margin:0 0 6px;overflow:visible;color:var(--red)}
+.route .path{fill:none;stroke:#ffffff55;stroke-width:1.5;stroke-dasharray:3 6;stroke-linecap:round}
+
+.pass{display:grid;grid-template-columns:1fr 250px;margin:0 auto 44px;color:var(--ink);filter:drop-shadow(0 18px 40px #0009)}
+.pass>div{background:var(--paper);padding:22px 28px}
+.pass-main{border-radius:18px 0 0 18px;-webkit-mask:radial-gradient(11px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(11px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(11px at 100% 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(11px at 100% 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.pass-stub{border-radius:0 18px 18px 0;border-left:2px dashed #1b213055;display:flex;flex-direction:column;justify-content:space-between;gap:14px;-webkit-mask:radial-gradient(11px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(11px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat;mask:radial-gradient(11px at 0 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(11px at 0 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.pass-top{display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);letter-spacing:.14em;color:#b8433b}
+.pass-top svg{width:34px;height:20px;margin-right:8px}
+.legs{display:flex;align-items:center;gap:18px;margin:12px 0 14px;font:400 clamp(38px,5vw,62px)/1 var(--serif);letter-spacing:-.03em}
+.legs i{flex:1;height:0;border-top:2px dotted #1b213066;position:relative}
+.legs i svg{position:absolute;left:50%;top:-13px;width:26px;height:26px;margin-left:-13px;background:var(--paper);padding:0 3px;box-sizing:content-box;color:#b8433b}
+.fields{display:flex;flex-wrap:wrap;gap:12px 34px;margin:0}
+.fields div{min-width:0}
+.fields dt{font:11px var(--mono);letter-spacing:.1em;color:#5d6373}
+.fields dd{margin:2px 0 0;font-weight:600;font-size:15px}
+.stamp{align-self:center;transform:rotate(-7deg);border:3px double #b8433b;border-radius:8px;padding:5px 14px;color:#b8433b;font:700 24px var(--mono);letter-spacing:.08em}
+.bars{height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#0000 2px 5px,var(--ink) 5px 6px,#0000 6px 10px,var(--ink) 10px 14px,#0000 14px 16px)}
+
+#player{border-radius:16px;overflow:hidden;box-shadow:0 30px 80px #000a,0 0 0 1px #ffffff1f}
+#player:fullscreen,#player.large{border-radius:0}
+.controls{background:#0d1222}
+article{padding:32px 0}
+.still{border-radius:14px;box-shadow:0 10px 30px #0007;transition:transform .25s,box-shadow .25s}
+.still:hover{outline:0;transform:translateY(-3px);box-shadow:0 16px 40px #000a,0 0 0 1px var(--red)}
+.meta{display:inline-block;color:var(--amber);background:linear-gradient(#1a2033 49%,#0b0f1c 49% 51%,#161b2c 51%);border:1px solid #ffffff14;border-radius:5px;padding:4px 10px;letter-spacing:.06em}
+video{border-radius:14px}
+#cutdown video{border-radius:64px;outline:0;border:12px solid #d9d4ca;box-shadow:inset 0 0 0 2px #0005,0 0 0 2px #8f8a80,0 0 0 13px #ece7dd,0 24px 60px #000b;margin:14px;width:min(300px,calc(100% - 28px))}
+.planrow{border-color:#ffffff14;align-items:start}
+.planrow .meta{justify-self:start}
+#plan h3{color:#fff}
+footer{padding-bottom:70px!important}
+@media(max-width:850px){
+ .intro{padding:26px 0 26px}
+ .pass{grid-template-columns:1fr;margin-bottom:30px}
+ .pass>div{padding:18px 20px}
+ .pass-main,.pass-stub{-webkit-mask:none;mask:none}
+ .pass-main{border-radius:16px 16px 0 0}
+ .pass-stub{border-radius:0 0 16px 16px;border-left:0;border-top:2px dashed #1b213055;flex-direction:row;align-items:center}
+ .stamp{font-size:19px;padding:4px 10px}
+ .bars{flex:1;height:36px}
+ .fields{gap:10px 24px}
+ .planrow .meta{margin-bottom:6px}
+ #player{border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.route animateMotion{display:none}.still{transition:none}}
+/* Header runs the full width; stars stay in the margins; the pass fields sit on one row */
+header{box-shadow:0 0 0 100vmax #0a1022;clip-path:inset(0 -100vmax);background:#0a1022}
+body::before{background:
+ radial-gradient(1.4px 1.4px at 2% 18%,#fff,#0000),radial-gradient(1px 1px at 3.5% 37%,#cfd8ff,#0000),radial-gradient(1.2px 1.2px at 1.2% 63%,#fff9,#0000),radial-gradient(1px 1px at 3% 84%,#fff,#0000),
+ radial-gradient(1.5px 1.5px at 97% 14%,#ffe3c4,#0000),radial-gradient(1px 1px at 98.6% 33%,#fff,#0000),radial-gradient(1.2px 1.2px at 96.6% 57%,#fffa,#0000),radial-gradient(1px 1px at 98% 79%,#fff8,#0000),
+ radial-gradient(90% 60% at 80% -10%,#1d2a52 0,#0000 70%),linear-gradient(#0a1022,#070a14 55%,#0b0a10)}
+@media(min-width:1000px){.fields{flex-wrap:nowrap;justify-content:space-between;gap:16px}.fields dd{font-size:14px;white-space:nowrap}}
