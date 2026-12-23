@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08090b">
+<title>Resolved | RedEye Air</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="film.js"></script>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="eye" viewBox="0 0 66 36"><path d="M2 18Q29 -7 64 15Q37 45 2 18Z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="25" y="8" width="16" height="21" rx="7" fill="currentColor"/><rect x="29" y="11" width="8" height="14" rx="4" fill="#100b0c"/><path d="M29 21l8-4v5l-4 3-4-2Z" fill="currentColor"/></symbol>
+<symbol id="wa" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#20c767"/><path d="M6 26l1.5-5a10.4 10.4 0 1 1 4 4Z" fill="none" stroke="white" stroke-width="2"/><path fill="white" d="M12 10q-4 2 0 8t9 4q2-1 1-3l-3-1.5q-.6-.3-1 .4l-1 1q-3-1.4-4-4l1-1q.6-.5.2-1.2l-1.1-2.5Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3L21 12 6 21Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5V19M16 5V19"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+</defs></svg>
+<header><div class="brand"><svg><use href="#eye"/></svg>RedEye Air</div>
+<nav><a href="#film">Film</a><a href="#storyboard">Storyboard</a><a href="#motion">Motion</a><a href="#plan">Plan</a><a href="#credits">Credits</a></nav></header>
+<main>
+<section class="intro">
+<div><h1>Resolved</h1><p>A 30-second film for RedEye Air's WhatsApp support assistant</p><small>RedEye Air is an invented name, standing in for the client.</small></div>
+<div><div class="topics"><button aria-pressed="true">The idea</button><button aria-pressed="false">Who it's for</button><button aria-pressed="false">The one thing to remember</button></div>
+<div class="notes"><p>Fog has cancelled a man's 6 a.m. flight. At 12:36 a.m. he messages the airline from bed, tells his half-asleep wife, 'But who's awake at this hour?', and shuts his eyes. His phone goes ting. He reads it with one eye and mutters, 'Won't even let a man sleep in peace.' Only then do we see the message he is grumbling at: 'Resolved. You're on the 11:40 a.m. flight. Sleep in.' Across the city, other phones go dark one by one. The last belongs to a traveller fast asleep on a hard airport chair.</p><p hidden>Customers who have given up on helplines, and meet this film on their phones. They should want to send that first message. For the internal launch the film stays the same and only the end card changes, so the support team feel they have gained a night shift, not lost a job.</p><blockquote hidden>'Resolved' is the best mattress.</blockquote></div></div>
+</section>
+<section id="film" aria-label="Film player">
+<div id="player">
+<div id="stage" role="button" tabindex="0" aria-label="Play film">
+<div id="scene"></div><div id="subtitle"></div><span id="big"><svg><use href="#play"/></svg></span>
+</div>
+<div class="controls">
+<input id="progress" type="range" min="0" step="0.01" value="0" aria-label="Film position">
+<button id="toggle" aria-label="Play"><svg><use href="#play"/></svg></button>
+<button id="restart" aria-label="Replay"><svg><use href="#replay"/></svg></button>
+<output id="time"></output>
+<button id="sound" aria-label="Mute"><svg><use href="#volume"/></svg></button>
+<button id="full" aria-label="Full screen"><svg><use href="#expand"/></svg></button>
+</div></div>
+<div class="under"><span id="status">Loading film…</span><div class="switch">End card <button aria-pressed="true">Social</button><button aria-pressed="false">Internal</button></div></div>
+</section>
+<section id="storyboard"><h2>Storyboard</h2><div id="frames"></div></section>
+<section id="motion"><div><h2>One shot in motion</h2><p>Frame 4. He reads the good news with one eye, and grumbles.</p></div>
+<video playsinline preload="none" poster="images/frame-04.webp" aria-label="Frame 4 motion preview"></video></section>
+<section id="cutdown"><div><h2>9:16 cut-down</h2><p>19 seconds for Reels, Stories and Status. The wife's line goes, and the four homes become one airport chair. The camera drifts from his face to the phone he dropped.</p></div>
+<video controls playsinline preload="metadata" src="video/resolved-9x16.mp4" aria-label="Vertical cut-down, 19 seconds"></video></section>
+<section id="plan"><div><h2>Production plan</h2><p>Shoot what people feel, generate what they only glance at, and build in design whatever has to be read.</p></div><div><div class="planrow"><span class="meta">01 to 03</span><div><h3>Shoot</h3><p>The marriage lives in small timing: his typing, her answer with her eyes shut. One bedroom, two actors, one night.</p></div></div><div class="planrow"><span class="meta">04</span><div><h3>Shoot, generate as a test</h3><p>The film rests on this eye. An actor gives us ten versions of the grumble. The generated take above is for timing and for client approval.</p></div></div><div class="planrow"><span class="meta">05</span><div><h3>Shoot</h3><p>Same set, same night. The push in to the phone is one slider move.</p></div></div><div class="planrow"><span class="meta">06</span><div><h3>Build in design</h3><p>A clean plate of the phone, with the message added in post. The text must be exact, and easy to change for every market and language.</p></div></div><div class="planrow"><span class="meta">07, three bedrooms</span><div><h3>Generate</h3><p>Four seconds, no dialogue, barely any movement. Three more homes and casts would cost a day and add little.</p></div></div><div class="planrow"><span class="meta">07, airport</span><div><h3>Generate first, shoot if needed</h3><p>A real terminal at night needs permissions. If the generated man does not hold up on a large screen, we shoot him on two rented chairs against a plate.</p></div></div><div class="planrow"><span class="meta">08</span><div><h3>Build in design</h3><p>Two end cards, social and internal, from one file.</p></div></div></div></section>
+</main><footer id="credits"><h2>How it was made</h2><p>Concept and direction: Darpan Sah. Frames and page: OpenAI Codex. Story notes, prompt drafts, sound edit, timings, the 9:16 cut and final page edits: with Claude Code. Voices and sound effects: ElevenLabs. Moving shot: Google Flow.</p></footer>
+</body></html>

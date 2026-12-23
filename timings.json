@@ -1,0 +1,173 @@
+{
+  "frames": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 8.7,
+      "images": [
+        "images/frame-01-v4.webp"
+      ],
+      "shot": "Wide, locked",
+      "action": "12:36 a.m. A packed suitcase, a flight lost to fog. He types without much hope. His wife answers with her eyes shut.",
+      "sound": "HE: 'Fog's cancelled my six a.m. flight.' SHE: 'Did you message them?' HE: 'Just did.' (pause) 'But who's awake at this hour?'"
+    },
+    {
+      "id": 2,
+      "start": 8.7,
+      "end": 9.6,
+      "images": [
+        "images/frame-02-v5.webp"
+      ],
+      "shot": "Medium, locked",
+      "action": "Phone down, blanket up. Sleep is almost there.",
+      "sound": "Ceiling fan"
+    },
+    {
+      "id": 3,
+      "start": 9.6,
+      "end": 10.6,
+      "images": [
+        "images/frame-03-v2.webp"
+      ],
+      "shot": "Same frame, nothing moves but the light",
+      "action": "The phone wakes before he does. We do not see the message.",
+      "sound": "The only ting in the film"
+    },
+    {
+      "id": 4,
+      "start": 10.6,
+      "end": 14.8,
+      "images": [
+        "images/frame-04.webp"
+      ],
+      "shot": "Tight close-up",
+      "action": "He reads with one eye. No smile, so the good news stays hidden. The line is a playful grumble, not a complaint.",
+      "sound": "HE: 'Won't even let a man sleep in peace.'"
+    },
+    {
+      "id": 5,
+      "start": 14.8,
+      "end": 16.8,
+      "images": [
+        "images/frame-05-v3.webp"
+      ],
+      "shot": "Slow push in to the phone",
+      "action": "He has turned over and gone. The phone is still lit.",
+      "sound": "Ceiling fan"
+    },
+    {
+      "id": 6,
+      "start": 16.8,
+      "end": 21.0,
+      "images": [
+        "images/frame-06-v2.webp"
+      ],
+      "shot": "Straight down, held",
+      "action": "We read it for the first time.",
+      "sound": "A snore begins"
+    },
+    {
+      "id": 7,
+      "start": 21.0,
+      "end": 26.2,
+      "images": [
+        "images/frame-07a-v2.webp",
+        "images/frame-07b-v3.webp",
+        "images/frame-07c-v4.webp",
+        "images/frame-07d-v3.webp"
+      ],
+      "shot": "Four-way split, all locked",
+      "action": "Four other people, the same night. One by one their light goes out. The man on the airport chair is the last.",
+      "sound": "Silence"
+    },
+    {
+      "id": 8,
+      "start": 26.2,
+      "end": 30,
+      "images": [],
+      "shot": "Black",
+      "action": "The end card.",
+      "sound": "Silence"
+    }
+  ],
+  "audio": [
+    {
+      "file": "audio/fan.mp3",
+      "start": 0,
+      "end": 21.0,
+      "loop": true
+    },
+    {
+      "file": "audio/cancelled.mp3",
+      "start": 0.3,
+      "end": 2.63,
+      "subtitle": "Fog's cancelled my six a.m. flight.",
+      "loop": false
+    },
+    {
+      "file": "audio/wife.mp3",
+      "start": 2.75,
+      "end": 4.44,
+      "subtitle": "Did you message them?",
+      "loop": false
+    },
+    {
+      "file": "audio/just-did.mp3",
+      "start": 4.5,
+      "end": 5.58,
+      "subtitle": "Just did.",
+      "loop": false
+    },
+    {
+      "file": "audio/awake.mp3",
+      "start": 5.7,
+      "end": 8.65,
+      "subtitle": "But who's awake at this hour?",
+      "loop": false
+    },
+    {
+      "file": "audio/ting.mp3",
+      "start": 9.6,
+      "end": 11.32,
+      "loop": false
+    },
+    {
+      "file": "audio/sleep.mp3",
+      "start": 10.75,
+      "end": 14.7,
+      "subtitle": "Won't even let a man sleep in peace.",
+      "loop": false
+    },
+    {
+      "file": "audio/snore.mp3",
+      "start": 18.1,
+      "end": 20.95,
+      "loop": false
+    }
+  ],
+  "montage": {
+    "fadeStarts": [
+      22.05,
+      22.85,
+      23.65,
+      25.85
+    ],
+    "fadeDuration": 0.35,
+    "airportFull": 24.05
+  },
+  "card": {
+    "black": 0.3,
+    "fade": 0.85
+  },
+  "phone": {
+    "time": "12:37",
+    "message": [
+      "Resolved.",
+      "You're on the 11:40 a.m. flight.",
+      "Sleep in."
+    ]
+  },
+  "headline": "'Resolved' is the best mattress.",
+  "social": "Support on WhatsApp. Day and night.",
+  "internal": "The night shift is covered. Sleep in."
+}
