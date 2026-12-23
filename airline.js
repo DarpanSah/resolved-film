@@ -45,6 +45,13 @@
    if(windows.scrollWidth>windows.clientWidth)windows.scrollTo({left:panes[i].offsetLeft-windows.clientWidth/2+panes[i].offsetWidth/2,behavior:calm?'auto':'smooth'});
   },150);
 
+  /* Choosing an end card takes the film to it, so the change is seen */
+  document.querySelectorAll('.switch button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{
+   if(document.querySelector('#toggle').title==='Pause')document.querySelector('#toggle').click();
+   bar.value=29;bar.dispatchEvent(new Event('input'));
+   document.querySelector('#player').scrollIntoView({block:'center',behavior:'instant'});
+  },0)));
+
   const prev=document.querySelector('#prev'), next=document.querySelector('#next'), count=document.querySelector('#count');
   const edge=()=>parseFloat(getComputedStyle(track).scrollPaddingLeft)||0;
   const most=()=>track.scrollWidth-track.clientWidth;
